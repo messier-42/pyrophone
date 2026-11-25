@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-ROOT := $(abspath ../..)
+ROOT := $(abspath ../../..)
 PYTHON ?= $(ROOT)/.venv/bin/python
 UV ?= uv
 COMPOSE ?= docker compose
