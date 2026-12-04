@@ -22,6 +22,7 @@ export default defineConfig({
       title: 'Pyrophone',
       description: 'A Python DSL for message processing.',
       customCss: ['./src/styles/mermaid.css'],
+      components: {SiteTitle: './src/components/DocsSiteTitle.astro'},
       expressiveCode: {defaultProps: {wrap: true}},
       logo: {
         light: '../logo/pyrophone-logo.svg',

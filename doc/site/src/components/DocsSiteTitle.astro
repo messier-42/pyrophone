@@ -1,0 +1,47 @@
+---
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import { Image } from 'astro:assets';
+import darkWordmark from '../assets/m42-wordmark-dark.png';
+import whiteWordmark from '../assets/m42-wordmark-white.png';
+---
+
+<div class="site-branding">
+  <SiteTitle />
+  <a class="messier42" href="https://messier42.com/">
+    <Image src={darkWordmark} alt="Messier42" width={256} loading="eager" class="dark:sl-hidden print:block" />
+    <Image src={whiteWordmark} alt="Messier42" width={256} loading="eager" class="light:sl-hidden print:hidden" />
+  </a>
+</div>
+
+<style>
+  /* Fill the space before Search without changing Starlight's search layout. */
+  :global(header .title-wrapper:has(> .site-branding)) {
+    flex-grow: 1;
+  }
+
+  .site-branding {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .site-branding > :global(.site-title) {
+    flex: none;
+  }
+
+  .messier42 {
+    display: flex;
+    align-items: center;
+    width: 8rem;
+    min-width: 0;
+    min-height: 2rem;
+    margin-inline-start: auto;
+  }
+
+  .messier42 img {
+    width: 100%;
+    height: auto;
+  }
+</style>
